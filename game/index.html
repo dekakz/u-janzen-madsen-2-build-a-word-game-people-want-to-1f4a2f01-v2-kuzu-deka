@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Echo II — Chain, Rhyme &amp; Tower</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="masthead">
+    <div>
+      <h1>WORD ECHO <span class="two">II</span></h1>
+      <p class="tag">CHAIN &middot; RHYME &middot; TOWER</p>
+    </div>
+    <div id="mast-score">
+      <span class="lbl">SCORE</span>
+      <span id="hud-score-top">0</span>
+      <span class="lbl small" id="mast-best">BEST 0</span>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <section id="screen-menu" class="screen">
+    <p class="pitch">Every word must <b>echo the last letter</b> of the word before it — in the round's category.
+    End with the same two letters and it <b>rhymes: triple points</b>.</p>
+    <div id="mode-cards"></div>
+    <div id="menu-stats">
+      <div><span class="lbl">BEST SCORE</span><b id="stat-best">0</b></div>
+      <div><span class="lbl">LONGEST CHAIN</span><b id="stat-chain">0</b></div>
+      <div><span class="lbl">DAY STREAK</span><b id="stat-streak">0</b></div>
+      <div><span class="lbl">TROPHIES</span><b id="stat-achv">0 / 20</b></div>
+    </div>
+    <div class="menu-row">
+      <button id="btn-howto" class="btn ghost">How to play</button>
+      <button id="btn-quick" class="btn gold">▶ Play Classic</button>
+    </div>
+    <p class="foot">18 categories &middot; 2,000+ words &middot; type + Enter to play &middot; H hint &middot; R reroll</p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen hidden">
+    <div id="journey-strip"></div>
+    <div id="play-grid">
+      <aside id="chain-panel">
+        <h2>THE CHAIN <span id="chain-count">0 words</span></h2>
+        <ol id="chain-list"></ol>
+        <p id="chain-longest">Longest word: —</p>
+      </aside>
+      <div id="echo-panel">
+        <div id="echo-row">
+          <div id="echo-letter">?</div>
+          <div>
+            <p class="lbl">ECHO LETTER — YOUR WORD STARTS WITH THIS</p>
+            <p id="echo-category">Animals</p>
+            <p id="echo-pool">0 words for T in Animals &middot; 2,000+ in the lexicon</p>
+          </div>
+        </div>
+        <p id="rhyme-hint" class="hidden">♪ RHYME AVAILABLE — end with the same two letters for ×3!</p>
+        <form id="play-form">
+          <input id="word-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type a word from Animals starting with T…">
+          <button class="btn gold" type="submit">PLAY ↵</button>
+        </form>
+        <p id="feedback">+0 points — next letter: ?</p>
+        <div id="clock-row">
+          <span class="lbl" id="clock-label">TIME FOR THIS WORD</span>
+          <div id="clock-bar"><div id="clock-fill"></div></div>
+          <b id="clock-secs">30s</b>
+        </div>
+        <div id="play-buttons">
+          <button id="btn-hint" class="btn">💡 Hint (−25)</button>
+          <button id="btn-reroll" class="btn">🎲 Reroll (2)</button>
+          <button id="btn-quit" class="btn danger">Give up</button>
+        </div>
+      </div>
+      <aside id="hud-panel">
+        <div class="hud-box"><span class="lbl">LEVEL</span><b id="hud-level">1</b><span class="sub" id="hud-level-sub">0/5 words to level 2</span></div>
+        <div class="hud-box hidden" id="tower-box"><span class="lbl">TOWER</span><b id="hud-tower">Floor 0 / 20</b><div id="tower-ladder"></div></div>
+        <div class="hud-box"><span class="lbl">COMBO</span><b id="hud-combo">×1.0</b><span class="sub" id="hud-combo-sub">0 in a row</span></div>
+        <div class="hud-box"><span class="lbl">STREAK</span><b id="hud-streak">🔥 0</b><span class="sub">today's chain days</span></div>
+        <div class="hud-box"><span class="lbl">LIVES</span><b id="hud-lives">♥♥♥</b></div>
+        <div class="hud-box"><span class="lbl">WORDS</span><b id="hud-words">0</b><span class="sub">this game</span></div>
+        <div class="hud-box"><span class="lbl">LAST WORD</span><b id="hud-last">—</b><span class="sub" id="hud-last-sub">+0 points</span></div>
+      </aside>
+    </div>
+    <p class="foot">How to play &middot; Menu &middot; Type + Enter to play &middot; H hint &middot; R reroll</p>
+  </section>
+
+  <!-- HOW TO -->
+  <section id="screen-howto" class="screen hidden">
+    <h2>How to play</h2>
+    <ol class="rules">
+      <li><b>Echo the letter.</b> Your word must start with the last letter of the word before it.</li>
+      <li><b>Stay in the category.</b> Every word must belong to the round's category. If a letter runs dry, the game rotates to a new category and tells you.</li>
+      <li><b>Rhyme it for ×3.</b> End your word with the same two letters the last word ended with — TIGER → REINDEER — and the word pays triple.</li>
+      <li><b>Wild every 5th word.</b> The 5th, 10th, 15th… word is wild: any category, 7+ letters, double points.</li>
+      <li><b>Climb the tower.</b> In Tower Run every right word raises you one floor; a miss drops you one. Reach floor 20 to win.</li>
+      <li><b>Travel the journey.</b> Every level (5 words) carries the chain into a new region on the map.</li>
+    </ol>
+    <p class="lbl">18 CATEGORIES</p>
+    <div id="howto-cats"></div>
+    <div class="menu-row"><button id="btn-back-menu" class="btn gold">← Back to menu</button></div>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen hidden">
+    <h2 id="end-title">TIME!</h2>
+    <p class="lbl">FINAL SCORE</p>
+    <p id="end-score">0</p>
+    <div id="end-stats">
+      <div><span class="lbl">WORDS</span><b id="end-words">0</b></div>
+      <div><span class="lbl">ACCURACY</span><b id="end-acc">100%</b></div>
+      <div><span class="lbl">BEST CHAIN</span><b id="end-bestchain">0</b></div>
+      <div><span class="lbl">RHYMES</span><b id="end-rhymes">0</b></div>
+      <div><span class="lbl">TOP FLOOR</span><b id="end-floor">—</b></div>
+    </div>
+    <p id="end-achv">🏆 No new trophies this game.</p>
+    <div class="menu-row">
+      <button id="btn-again" class="btn gold">↻ Play again</button>
+      <button id="btn-menu" class="btn ghost">Menu</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/boot.js"></script>
+</body>
+</html>
